@@ -1,0 +1,75 @@
+canonical,cic2017_original,cic2018_original
+ack count flag, ACK Flag Count,ACK Flag Cnt
+active data forward packet, act_data_pkt_fwd,Fwd Act Data Pkts
+active max, Active Max,Active Max
+active mean,Active Mean,Active Mean
+active min, Active Min,Active Min
+active std, Active Std,Active Std
+average backward bulk rate,Bwd Avg Bulk Rate,Bwd Blk Rate Avg
+average backward segment size, Avg Bwd Segment Size,Bwd Seg Size Avg
+average bulk forward rate, Fwd Avg Bulk Rate,Fwd Blk Rate Avg
+average forward segment size, Avg Fwd Segment Size,Fwd Seg Size Avg
+average packet size, Average Packet Size,Pkt Size Avg
+backward bytes init win, Init_Win_bytes_backward,Init Bwd Win Byts
+backward bytes subflow, Subflow Bwd Bytes,Subflow Bwd Byts
+backward flags psh, Bwd PSH Flags,Bwd PSH Flags
+backward flags urg, Bwd URG Flags,Bwd URG Flags
+backward header length, Bwd Header Length,Bwd Header Len
+backward iat max, Bwd IAT Max,Bwd IAT Max
+backward iat mean, Bwd IAT Mean,Bwd IAT Mean
+backward iat min, Bwd IAT Min,Bwd IAT Min
+backward iat std, Bwd IAT Std,Bwd IAT Std
+backward iat total,Bwd IAT Total,Bwd IAT Tot
+backward length max packet,Bwd Packet Length Max,Bwd Pkt Len Max
+backward length mean packet, Bwd Packet Length Mean,Bwd Pkt Len Mean
+backward length min packet, Bwd Packet Length Min,Bwd Pkt Len Min
+backward length of packet total, Total Length of Bwd Packets,TotLen Bwd Pkts
+backward length packet std, Bwd Packet Length Std,Bwd Pkt Len Std
+backward packet subflow, Subflow Bwd Packets,Subflow Bwd Pkts
+backward packet total, Total Backward Packets,Tot Bwd Pkts
+backward packet/s, Bwd Packets/s,Bwd Pkts/s
+bytes forward init win,Init_Win_bytes_forward,Init Fwd Win Byts
+bytes forward subflow, Subflow Fwd Bytes,Subflow Fwd Byts
+bytes/s flow,Flow Bytes/s,Flow Byts/s
+count cwe flag, CWE Flag Count,CWE Flag Count
+count ece flag, ECE Flag Count,ECE Flag Cnt
+count fin flag,FIN Flag Count,FIN Flag Cnt
+count flag psh, PSH Flag Count,PSH Flag Cnt
+count flag rst, RST Flag Count,RST Flag Cnt
+count flag syn, SYN Flag Count,SYN Flag Cnt
+count flag urg, URG Flag Count,URG Flag Cnt
+destination port, Destination Port,Dst Port
+down/up ratio, Down/Up Ratio,Down/Up Ratio
+duration flow, Flow Duration,Flow Duration
+flags forward psh,Fwd PSH Flags,Fwd PSH Flags
+flags forward urg, Fwd URG Flags,Fwd URG Flags
+flow iat max, Flow IAT Max,Flow IAT Max
+flow iat mean, Flow IAT Mean,Flow IAT Mean
+flow iat min, Flow IAT Min,Flow IAT Min
+flow iat std, Flow IAT Std,Flow IAT Std
+flow packet/s, Flow Packets/s,Flow Pkts/s
+forward header length, Fwd Header Length,Fwd Header Len
+forward iat max, Fwd IAT Max,Fwd IAT Max
+forward iat mean, Fwd IAT Mean,Fwd IAT Mean
+forward iat min, Fwd IAT Min,Fwd IAT Min
+forward iat std, Fwd IAT Std,Fwd IAT Std
+forward iat total,Fwd IAT Total,Fwd IAT Tot
+forward length max packet, Fwd Packet Length Max,Fwd Pkt Len Max
+forward length mean packet, Fwd Packet Length Mean,Fwd Pkt Len Mean
+forward length min packet, Fwd Packet Length Min,Fwd Pkt Len Min
+forward length of packet total,Total Length of Fwd Packets,TotLen Fwd Pkts
+forward length packet std, Fwd Packet Length Std,Fwd Pkt Len Std
+forward min segment size, min_seg_size_forward,Fwd Seg Size Min
+forward packet subflow,Subflow Fwd Packets,Subflow Fwd Pkts
+forward packet total, Total Fwd Packets,Tot Fwd Pkts
+forward packet/s,Fwd Packets/s,Fwd Pkts/s
+idle max, Idle Max,Idle Max
+idle mean,Idle Mean,Idle Mean
+idle min, Idle Min,Idle Min
+idle std, Idle Std,Idle Std
+label, Label,Label
+length max packet, Max Packet Length,Pkt Len Max
+length mean packet, Packet Length Mean,Pkt Len Mean
+length min packet, Min Packet Length,Pkt Len Min
+length packet std, Packet Length Std,Pkt Len Std
+length packet variance, Packet Length Variance,Pkt Len Var

@@ -1,0 +1,7 @@
+Features with std=0 in CIC-IDS2017 training data
+==================================================
+
+average backward bulk rate
+average bulk forward rate
+backward flags psh
+backward flags urg

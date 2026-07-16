@@ -1,0 +1,18 @@
+\begin{tabular}{lllllll}
+\toprule
+source & context & alpha & conformal_FPR & conformal_TPR & status & n_infeasible \\
+\midrule
+RL-standard & CIC-IDS2018 & 0.0500 & NaN & NaN & INFEASIBLE & 10 \\
+RL-standard & UNSW-NB15 & 0.0500 & NaN & NaN & INFEASIBLE & 10 \\
+RL-hardened & CIC-IDS2018 & 0.0500 & 0.0033 & 0.4012 & OK & 0 \\
+RL-hardened & UNSW-NB15 & 0.0500 & 0.0054 & 0.2925 & OK†(9) & 1 \\
+Real-logistic_regression & CIC-IDS2017-holdout & 0.0500 & 0.0028 & 0.5996 & OK & 0 \\
+Real-logistic_regression & CIC-IDS2018-cross & 0.0500 & 0.0012 & 0.0021 & OK & 0 \\
+Real-mlp & CIC-IDS2017-holdout & 0.0500 & 0.0006 & 0.7278 & OK & 0 \\
+Real-mlp & CIC-IDS2018-cross & 0.0500 & 0.0002 & 0.1302 & OK & 0 \\
+Real-random_forest & CIC-IDS2017-holdout & 0.0500 & NaN & NaN & INFEASIBLE & 10 \\
+Real-random_forest & CIC-IDS2018-cross & 0.0500 & NaN & NaN & INFEASIBLE & 10 \\
+Real-xgboost & CIC-IDS2017-holdout & 0.0500 & NaN & NaN & INFEASIBLE & 10 \\
+Real-xgboost & CIC-IDS2018-cross & 0.0500 & NaN & NaN & INFEASIBLE & 10 \\
+\bottomrule
+\end{tabular}

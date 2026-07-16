@@ -1,0 +1,22 @@
+\begin{tabular}{llllllllllll}
+\toprule
+model & test_set & seen_filter & overlap_coeff & KS_benign_vs_threat & W1_benign_vs_threat & benign_mean & benign_std & threat_mean & threat_std & n_benign & n_threat \\
+\midrule
+logistic_regression & CIC-IDS2017-holdout & all & 0.1194 & 0.8699 & 0.6988 & 0.0588 & 0.1465 & 0.7576 & 0.2768 & 20084 & 4916 \\
+logistic_regression & CIC-IDS2017-holdout & seen_only & 0.1194 & 0.8699 & 0.6988 & 0.0588 & 0.1465 & 0.7576 & 0.2768 & 20084 & 4916 \\
+logistic_regression & CIC-IDS2018-cross & all & 0.3778 & 0.4743 & 0.2270 & 0.0644 & 0.1702 & 0.2899 & 0.3284 & 20768 & 4232 \\
+logistic_regression & CIC-IDS2018-cross & seen_only & 0.3778 & 0.4743 & 0.2270 & 0.0644 & 0.1702 & 0.2899 & 0.3284 & 20768 & 4232 \\
+mlp & CIC-IDS2017-holdout & all & 0.0452 & 0.9473 & 0.8766 & 0.0239 & 0.1037 & 0.9005 & 0.1939 & 20084 & 4916 \\
+mlp & CIC-IDS2017-holdout & seen_only & 0.0452 & 0.9473 & 0.8766 & 0.0239 & 0.1037 & 0.9005 & 0.1939 & 20084 & 4916 \\
+mlp & CIC-IDS2018-cross & all & 0.6292 & 0.3514 & 0.2285 & 0.0201 & 0.0924 & 0.2486 & 0.3581 & 20768 & 4232 \\
+mlp & CIC-IDS2018-cross & seen_only & 0.6292 & 0.3514 & 0.2285 & 0.0201 & 0.0924 & 0.2486 & 0.3581 & 20768 & 4232 \\
+random_forest & CIC-IDS2017-holdout & all & 0.0027 & 0.9964 & 0.9877 & 0.0028 & 0.0304 & 0.9905 & 0.0564 & 20084 & 4916 \\
+random_forest & CIC-IDS2017-holdout & seen_only & 0.0027 & 0.9964 & 0.9877 & 0.0028 & 0.0304 & 0.9905 & 0.0564 & 20084 & 4916 \\
+random_forest & CIC-IDS2018-cross & all & 0.4860 & 0.4509 & 0.0687 & 0.0168 & 0.0532 & 0.0855 & 0.1209 & 20768 & 4232 \\
+random_forest & CIC-IDS2018-cross & seen_only & 0.4860 & 0.4509 & 0.0687 & 0.0168 & 0.0532 & 0.0855 & 0.1209 & 20768 & 4232 \\
+xgboost & CIC-IDS2017-holdout & all & 0.0014 & 0.9980 & 0.9918 & 0.0013 & 0.0236 & 0.9931 & 0.0395 & 20084 & 4916 \\
+xgboost & CIC-IDS2017-holdout & seen_only & 0.0014 & 0.9980 & 0.9918 & 0.0013 & 0.0236 & 0.9931 & 0.0395 & 20084 & 4916 \\
+xgboost & CIC-IDS2018-cross & all & 0.7374 & 0.5492 & 0.1525 & 0.0028 & 0.0203 & 0.1554 & 0.3062 & 20768 & 4232 \\
+xgboost & CIC-IDS2018-cross & seen_only & 0.7374 & 0.5492 & 0.1525 & 0.0028 & 0.0203 & 0.1554 & 0.3062 & 20768 & 4232 \\
+\bottomrule
+\end{tabular}

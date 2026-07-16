@@ -1,0 +1,11 @@
+Table 7 — Provenance Audit
+============================================================
+
+Source: results/E11_deferral_band/deferral_band_table.csv
+Filter: source='E8', alpha=0.01, beta=0.01
+
+All values are 10-permutation means from E11 analysis.
+Auto-esc/Auto-close/Deferred are zone allocation percentages.
+α̂ = realized P(auto-escalate | benign) on test split.
+β̂ = realized P(auto-close | threat) on test split.
+'two-zone' indicates thresholds crossed (negative_band_rate=1.0).

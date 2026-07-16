@@ -1,0 +1,22 @@
+\begin{tabular}{lllllllllll}
+\toprule
+model & test_set & seen_filter & n_benign_all & n_benign_escalated & n_threat & overlap_be_vs_threat & KS_be_vs_threat & W1_be_vs_threat & benign_esc_mean & benign_esc_std \\
+\midrule
+logistic_regression & CIC-IDS2017-holdout & all & 20084 & 1132 & 4916 & 0.2734 & 0.5581 & 0.2453 & 0.5998 & 0.0722 \\
+logistic_regression & CIC-IDS2017-holdout & seen_only & 20084 & 1132 & 4916 & 0.2734 & 0.5581 & 0.2453 & 0.5998 & 0.0722 \\
+logistic_regression & CIC-IDS2018-cross & all & 20768 & 703 & 4232 & 0.0821 & 0.7130 & 0.5718 & 0.8617 & 0.1473 \\
+logistic_regression & CIC-IDS2018-cross & seen_only & 20768 & 703 & 4232 & 0.0821 & 0.7130 & 0.5718 & 0.8617 & 0.1473 \\
+mlp & CIC-IDS2017-holdout & all & 20084 & 252 & 4916 & 0.1984 & 0.6954 & 0.1763 & 0.7531 & 0.1095 \\
+mlp & CIC-IDS2017-holdout & seen_only & 20084 & 252 & 4916 & 0.1984 & 0.6954 & 0.1763 & 0.7531 & 0.1095 \\
+mlp & CIC-IDS2018-cross & all & 20768 & 154 & 4232 & 0.0409 & 0.8359 & 0.6130 & 0.8532 & 0.0802 \\
+mlp & CIC-IDS2018-cross & seen_only & 20768 & 154 & 4232 & 0.0409 & 0.8359 & 0.6130 & 0.8532 & 0.0802 \\
+random_forest & CIC-IDS2017-holdout & all & 20084 & 22 & 4916 & 0.1387 & 0.8332 & 0.2477 & 0.7446 & 0.1660 \\
+random_forest & CIC-IDS2017-holdout & seen_only & 20084 & 22 & 4916 & 0.1387 & 0.8332 & 0.2477 & 0.7446 & 0.1660 \\
+random_forest & CIC-IDS2018-cross & all & 20768 & 8 & 4232 & 0.0012 & 0.9903 & 0.7301 & 0.8156 & 0.1855 \\
+random_forest & CIC-IDS2018-cross & seen_only & 20768 & 8 & 4232 & 0.0012 & 0.9903 & 0.7301 & 0.8156 & 0.1855 \\
+xgboost & CIC-IDS2017-holdout & all & 20084 & 13 & 4916 & 0.1709 & 0.8403 & 0.1599 & 0.8344 & 0.1584 \\
+xgboost & CIC-IDS2017-holdout & seen_only & 20084 & 13 & 4916 & 0.1709 & 0.8403 & 0.1599 & 0.8344 & 0.1584 \\
+xgboost & CIC-IDS2018-cross & all & 20768 & 8 & 4232 & 0.0161 & 0.8724 & 0.6344 & 0.7898 & 0.1608 \\
+xgboost & CIC-IDS2018-cross & seen_only & 20768 & 8 & 4232 & 0.0161 & 0.8724 & 0.6344 & 0.7898 & 0.1608 \\
+\bottomrule
+\end{tabular}

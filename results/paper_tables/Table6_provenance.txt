@@ -1,0 +1,16 @@
+Table 6 — Provenance Audit (v2: with n_in_train)
+============================================================
+
+TPR source: results/E8_classifiers/attack_type_tpr.csv
+Attack map: results/E8_classifiers/attack_type_map.csv
+
+n_in_train source: 100k stratified CIC-IDS2017 train sample,
+  reproduced with E8's exact code (SEED=42, TRAIN_SIZE=100000,
+  stratified_subsample preserving benign/threat ratio).
+  Pool: first 3/4 of shuffled CIC-IDS2017 (random_state=42).
+
+* indicates category-level match: multiple 2018 subtypes map to
+  the same 2017 label (e.g., HOIC, LOIC-UDP, LOIC-HTTP → 'DDoS').
+  The n_in_train count is the SHARED total for that 2017 category.
+
+† marks attack types with n < 50 in the 2018 corpus.

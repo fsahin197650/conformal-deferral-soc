@@ -1,0 +1,16 @@
+attack_type_2018,match_2017,seen_in_train,n_samples_2018
+Benign,BENIGN,True,13484708
+Bot,Bot,True,286191
+Brute Force -Web,Web Attack - Brute Force,True,611
+Brute Force -XSS,Web Attack - XSS,True,230
+DDOS attack-HOIC,DDoS,True,686012
+DDOS attack-LOIC-UDP,DDoS,True,1730
+DDoS attacks-LOIC-HTTP,DDoS,True,576191
+DoS attacks-GoldenEye,DoS GoldenEye,True,41508
+DoS attacks-Hulk,DoS Hulk,True,461912
+DoS attacks-SlowHTTPTest,DoS Slowhttptest,True,139890
+DoS attacks-Slowloris,DoS slowloris,True,10990
+FTP-BruteForce,FTP-Patator,True,193360
+Infilteration,Infiltration,True,161934
+SQL Injection,Web Attack - Sql Injection,True,87
+SSH-Bruteforce,SSH-Patator,True,187589

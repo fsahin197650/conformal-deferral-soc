@@ -1,0 +1,228 @@
+{
+  "env": {
+    "python_version": "3.10.19 (main, Oct 21 2025, 16:43:05) [GCC 11.2.0]",
+    "os": "Linux 6.17.0-35-generic",
+    "numpy_version": "1.26.4",
+    "scipy_version": "1.15.3",
+    "sklearn_version": "1.7.2",
+    "xgboost_version": "3.2.0",
+    "stable_baselines3_version": "1.8.0",
+    "gymnasium_version": "0.29.1",
+    "torch_version": "2.12.0+cu130",
+    "pandas_version": "2.3.3",
+    "matplotlib_version": "3.10.9"
+  },
+  "seeds": {
+    "rl_eval_seeds": [
+      42,
+      123,
+      256,
+      789,
+      1024,
+      2048,
+      3333,
+      4096,
+      5555,
+      7777
+    ],
+    "training_seeds": [
+      42,
+      123,
+      256,
+      789,
+      1024,
+      2048,
+      3333,
+      4096,
+      5555,
+      7777
+    ],
+    "e8_seed": 42
+  },
+  "rl": {
+    "algorithm": "PPO (stable-baselines3)",
+    "source": "configs/makaleA_config.yaml + src/makaleA/train_fusion.py",
+    "hyperparameters": {
+      "policy": "MlpPolicy",
+      "net_arch": [
+        256,
+        256
+      ],
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "clip_range": 0.2,
+      "n_steps": 2048,
+      "batch_size": 64,
+      "n_epochs": 10,
+      "gae_lambda": 0.95,
+      "ent_coef": 0.01,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "total_timesteps": 1000000
+    },
+    "training_entry_point": "src/makaleA/train_fusion.py via scripts/train_all_seeds.sh",
+    "policy_network": {
+      "net_arch": [
+        256,
+        256
+      ],
+      "features_extractor": {
+        "class": "FusionFeaturesExtractor",
+        "observation_dim": 4352,
+        "base_dim": 256,
+        "raw_llm_dim": 4096,
+        "projection_out": 128,
+        "features_dim": 384,
+        "architecture": "Linear(4096\u2192128) + LayerNorm(128) + Tanh",
+        "source": "src/makaleA/fusion_features_extractor.py"
+      },
+      "note": "net_arch [256,256] operates on 384-dim features (base 256 + proj 128)"
+    },
+    "confidence_clip_bounds": {
+      "min": 0.02,
+      "max": 0.98
+    },
+    "threat_probability": 0.6,
+    "verified_from_log": {
+      "net_arch": "[256, 256]",
+      "total_timesteps": "1000000"
+    }
+  },
+  "models": {
+    "xgboost": {
+      "class": "xgboost.XGBClassifier",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 6,
+        "learning_rate": 0.1,
+        "use_label_encoder": false,
+        "eval_metric": "logloss",
+        "random_state": 42,
+        "n_jobs": -1,
+        "verbosity": 0
+      }
+    },
+    "random_forest": {
+      "class": "sklearn.ensemble.RandomForestClassifier",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": null,
+        "random_state": 42,
+        "n_jobs": -1
+      }
+    },
+    "mlp": {
+      "class": "sklearn.neural_network.MLPClassifier",
+      "params": {
+        "hidden_layer_sizes": [
+          128,
+          64
+        ],
+        "max_iter": 300,
+        "early_stopping": true,
+        "random_state": 42
+      }
+    },
+    "logistic_regression": {
+      "class": "sklearn.linear_model.LogisticRegression",
+      "params": {
+        "max_iter": 1000,
+        "solver": "lbfgs",
+        "random_state": 42,
+        "n_jobs": -1
+      }
+    }
+  },
+  "preprocessing": {
+    "harmonization_map_entries": 74,
+    "exclude_keywords": [
+      "label",
+      "timestamp",
+      "protocol",
+      "flow",
+      "ip",
+      "port"
+    ],
+    "n_excluded": 13,
+    "dead_features": [
+      "average backward bulk rate",
+      "average bulk forward rate",
+      "backward flags psh",
+      "backward flags urg"
+    ],
+    "n_dead": 4,
+    "final_feature_count": 57
+  },
+  "data": {
+    "train_size": 100000,
+    "id_test_size": 25000,
+    "cd_test_size": 25000,
+    "rl_total_rows": 8000,
+    "rl_episodes_per_seed": {
+      "sample": {
+        "('hardened', 'CIC-IDS2018', 42)": 200,
+        "('hardened', 'CIC-IDS2018', 123)": 200,
+        "('hardened', 'CIC-IDS2018', 256)": 200,
+        "('hardened', 'CIC-IDS2018', 789)": 200
+      }
+    }
+  },
+  "reward": {
+    "correct_detection": 1.0,
+    "false_positive": -1.5,
+    "missed_threat": -2.0,
+    "correct_close": 0.5,
+    "useful_enrichment": 0.3,
+    "mitre_bonus": 0.3,
+    "step_penalty": -0.05,
+    "curiosity_bonus_coeff": 0.1,
+    "hallucination_penalty": -0.5,
+    "decision_bonus": 0.3,
+    "timeout_penalty": -2.5,
+    "correct_close_bonus": 1.5
+  },
+  "R1_yaml_diffs": [
+    {
+      "field": "ppo.total_timesteps",
+      "stale_yaml": "100000",
+      "auth_config": "1000000",
+      "log_value": "1000000"
+    },
+    {
+      "field": "ppo.net_arch",
+      "stale_yaml": "MISSING",
+      "auth_config": "[256, 256]",
+      "log_value": "[256, 256]"
+    },
+    {
+      "field": "seeds",
+      "stale_yaml": "[42, 123, 456, 789, 1024]",
+      "auth_config": "[42, 123, 256, 789, 1024, 2048, 3333, 4096, 5555, 7777]",
+      "log_value": "-"
+    },
+    {
+      "field": "reward.false_positive",
+      "stale_yaml": "-2.5",
+      "auth_config": "-1.5",
+      "log_value": "-"
+    },
+    {
+      "field": "reward.timeout_penalty",
+      "stale_yaml": "-1.0",
+      "auth_config": "-2.5",
+      "log_value": "-"
+    },
+    {
+      "field": "reward.correct_close_bonus",
+      "stale_yaml": "MISSING",
+      "auth_config": "1.5",
+      "log_value": "-"
+    },
+    {
+      "field": "environment.threat_probability",
+      "stale_yaml": "MISSING",
+      "auth_config": "0.6",
+      "log_value": "-"
+    }
+  ]
+}

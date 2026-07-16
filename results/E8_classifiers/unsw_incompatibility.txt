@@ -1,0 +1,53 @@
+UNSW-NB15 ↔ CIC-IDS Feature Compatibility Report
+=======================================================
+
+CIC features (normalized): 74
+UNSW features (normalized): 42
+Overlapping: 0
+
+FINDING: UNSW-NB15 uses Argus/Bro-based feature extraction, while
+CIC-IDS2017/2018 use CICFlowMeter. The feature spaces are fundamentally
+different — flow-level statistics (IAT, packet lengths, flag counts) in
+CIC vs connection-level features (dur, spkts, dpkts, sttl, jitter) in UNSW.
+
+No features match after normalization.
+
+CIC-only features (74):
+  - active max
+  - active min
+  - backward iat mean
+  - bytes forward init win
+  - count flag rst
+  - count flag syn
+  - flags forward psh
+  - flags forward urg
+  - flow iat min
+  - forward header length
+  - forward iat min
+  - forward length max packet
+  - idle std
+  - length mean packet
+  - length packet std
+  ... and 59 more
+
+UNSW-only features (42):
+  - ackdat
+  - ct destination ltm sport
+  - ct destination ltm src
+  - ct dport ltm src
+  - ct src srv
+  - ct state ttl
+  - dload
+  - dttl
+  - dur
+  - sbytes
+  - service
+  - sjit
+  - spkts
+  - state
+  - stcpb
+  ... and 27 more
+
+CONCLUSION: Cross-dataset transfer between CIC-IDS and UNSW-NB15
+is not feasible via feature alignment. A shared representation
+(e.g. embeddings) would be required.

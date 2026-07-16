@@ -1,0 +1,14 @@
+\begin{tabular}{llllllllll}
+\toprule
+model & test_set & split_type & AUC & F1 & FPR & TPR & n_test & n_threat & n_benign \\
+\midrule
+xgboost & CIC-IDS2017-holdout & in_dist & 1.0000 & 0.9980 & 0.0006 & 0.9986 & 25000 & 4916 & 20084 \\
+xgboost & CIC-IDS2018-cross & cross & 0.8290 & 0.3238 & 0.0004 & 0.1935 & 25000 & 4232 & 20768 \\
+random_forest & CIC-IDS2017-holdout & in_dist & 0.9998 & 0.9959 & 0.0011 & 0.9963 & 25000 & 4916 & 20084 \\
+random_forest & CIC-IDS2018-cross & cross & 0.7444 & 0.0205 & 0.0004 & 0.0104 & 25000 & 4232 & 20768 \\
+mlp & CIC-IDS2017-holdout & in_dist & 0.9964 & 0.9367 & 0.0125 & 0.9262 & 25000 & 4916 & 20084 \\
+mlp & CIC-IDS2018-cross & cross & 0.6548 & 0.2894 & 0.0074 & 0.1753 & 25000 & 4232 & 20768 \\
+logistic_regression & CIC-IDS2017-holdout & in_dist & 0.9758 & 0.8159 & 0.0564 & 0.8476 & 25000 & 4916 & 20084 \\
+logistic_regression & CIC-IDS2018-cross & cross & 0.7025 & 0.4602 & 0.0339 & 0.3485 & 25000 & 4232 & 20768 \\
+\bottomrule
+\end{tabular}

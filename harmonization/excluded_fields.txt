@@ -1,0 +1,17 @@
+# Excluded identifier/bookkeeping fields
+# Source: E8_cross_dataset.py:420
+#
+# Rule: any harmonized feature name containing one of these substrings is dropped:
+#   label, timestamp, protocol, flow, ip, port
+#
+# This removes 13 features from the 74-row harmonization map, leaving 61.
+# After also removing 4 dead features (std=0 in training data), 57 remain.
+#
+# For the exact list of 13 excluded features, run:
+#   python -c "
+#   import pandas as pd
+#   h = pd.read_csv('harmonization/harmonization_map.csv')
+#   exclude = {'label', 'timestamp', 'protocol', 'flow', 'ip', 'port'}
+#   dropped = [f for f in h['canonical'] if any(p in f for p in exclude)]
+#   print('\n'.join(sorted(dropped)))
+#   "

@@ -1,0 +1,56 @@
+Table 5 — Provenance Audit
+============================================================
+
+Row 1: Real-data / LR / CIC-2017 (in-dist) / n=25 / α=0.01 / conformal
+  Source: Real-data / LR / n_cal=25 / α=0.01 / conformal: MISSING — n_cal too small for conformal at this α
+
+Row 2: Real-data / LR / CIC-2017 (in-dist) / n=25 / α=0.01 / validation_tuned
+  Source: Real-data / LR / n_cal=25 / α=0.01 / validation_tuned: from results/A2_real_scores/e3_sensitivity_table.csv
+
+Row 3: Real-data / LR / CIC-2017 (in-dist) / n=25 / α=0.01 / platt
+  Source: Real-data / LR / n_cal=25 / α=0.01 / platt: from results/A2_real_scores/e3_sensitivity_table.csv
+
+Row 4: Real-data / LR / CIC-2017 (in-dist) / n=25 / α=0.05 / conformal
+  Source: Real-data / LR / n_cal=25 / α=0.05 / conformal: from results/A2_real_scores/e3_sensitivity_table.csv
+
+Row 5: Real-data / LR / CIC-2017 (in-dist) / n=25 / α=0.05 / validation_tuned
+  Source: Real-data / LR / n_cal=25 / α=0.05 / validation_tuned: from results/A2_real_scores/e3_sensitivity_table.csv
+
+Row 6: Real-data / LR / CIC-2017 (in-dist) / n=25 / α=0.05 / platt
+  Source: Real-data / LR / n_cal=25 / α=0.05 / platt: from results/A2_real_scores/e3_sensitivity_table.csv
+
+Row 7: Real-data / LR / CIC-2017 (in-dist) / n=100 / α=0.01 / conformal
+  Source: Real-data / LR / n_cal=100 / α=0.01 / conformal: from results/A2_real_scores/e3_sensitivity_table.csv
+
+Row 8: Real-data / LR / CIC-2017 (in-dist) / n=100 / α=0.01 / validation_tuned
+  Source: Real-data / LR / n_cal=100 / α=0.01 / validation_tuned: from results/A2_real_scores/e3_sensitivity_table.csv
+
+Row 9: Real-data / LR / CIC-2017 (in-dist) / n=100 / α=0.01 / platt
+  Source: Real-data / LR / n_cal=100 / α=0.01 / platt: from results/A2_real_scores/e3_sensitivity_table.csv
+
+Row 10: Real-data / LR / CIC-2017 (in-dist) / n=100 / α=0.05 / conformal
+  Source: Real-data / LR / n_cal=100 / α=0.05 / conformal: from results/A2_real_scores/e3_sensitivity_table.csv
+
+Row 11: Real-data / LR / CIC-2017 (in-dist) / n=100 / α=0.05 / validation_tuned
+  Source: Real-data / LR / n_cal=100 / α=0.05 / validation_tuned: from results/A2_real_scores/e3_sensitivity_table.csv
+
+Row 12: Real-data / LR / CIC-2017 (in-dist) / n=100 / α=0.05 / platt
+  Source: Real-data / LR / n_cal=100 / α=0.05 / platt: from results/A2_real_scores/e3_sensitivity_table.csv
+
+Row 13: RL / PPO / hardened–CIC / n=25 / α=0.05 / conformal
+  Source: RL / hardened-CIC / n_cal=25 / α=0.05 / conformal: from results/E3_sensitivity/sensitivity_table.csv
+
+Row 14: RL / PPO / hardened–CIC / n=25 / α=0.05 / validation_tuned
+  Source: RL / hardened-CIC / n_cal=25 / α=0.05 / validation_tuned: from results/E3_sensitivity/sensitivity_table.csv
+
+Row 15: RL / PPO / hardened–CIC / n=25 / α=0.05 / platt
+  Source: RL / hardened-CIC / n_cal=25 / α=0.05 / platt: from results/E3_sensitivity/sensitivity_table.csv
+
+Row 16: RL / PPO / hardened–CIC / n=25 / α=0.1 / conformal
+  Source: RL / hardened-CIC / n_cal=25 / α=0.1 / conformal: from results/E3_sensitivity/sensitivity_table.csv
+
+Row 17: RL / PPO / hardened–CIC / n=25 / α=0.1 / validation_tuned
+  Source: RL / hardened-CIC / n_cal=25 / α=0.1 / validation_tuned: from results/E3_sensitivity/sensitivity_table.csv
+
+Row 18: RL / PPO / hardened–CIC / n=25 / α=0.1 / platt
+  Source: RL / hardened-CIC / n_cal=25 / α=0.1 / platt: from results/E3_sensitivity/sensitivity_table.csv

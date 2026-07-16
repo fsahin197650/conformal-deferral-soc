@@ -1,0 +1,25 @@
+============================================================
+E0 — Score Dump Summary
+============================================================
+Total rows:           8000
+Regimes:              ['hardened', 'standard']
+Datasets:             ['CIC-IDS2018', 'UNSW-NB15']
+Seeds (standard):     [42, 123, 256, 789, 1024, 2048, 3333, 4096, 5555, 7777]
+
+--- Regime: hardened ---
+  Rows:                 4000
+  Benign-escalated:     144
+  Threat-escalated:     1607
+  Benign-closed:        2133
+  Threat-closed (FN):   116
+  Confidence stats:
+    mean=0.5098  std=0.3559  min=0.0200  max=0.9800
+
+--- Regime: standard ---
+  Rows:                 4000
+  Benign-escalated:     6
+  Threat-escalated:     1650
+  Benign-closed:        2323
+  Threat-closed (FN):   21
+  Confidence stats:
+    mean=0.5783  std=0.3009  min=0.0200  max=0.9800

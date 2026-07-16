@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated paper."
+title: "ThreatMind: Dual-Threshold Conformal Deferral for Automated Security Alert Triage"
+type: software
+authors:
+  - name: "ThreatMind Authors"
+license: MIT
+repository-code: "https://github.com/threatmind/threatmind"

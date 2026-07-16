@@ -1,0 +1,20 @@
+Train Sample Audit (100k stratified CIC-IDS2017)
+============================================================
+Total: 100,000
+Threat: 19,712 (19.7%)
+Benign: 80,288 (80.3%)
+
+Attack type counts (raw 2017 labels):
+  BENIGN                        : 80,288
+  DoS Hulk                      :  8,225
+  PortScan                      :  5,686
+  DDoS                          :  4,429
+  DoS GoldenEye                 :    391
+  FTP-Patator                   :    270
+  SSH-Patator                   :    201
+  DoS slowloris                 :    198
+  DoS Slowhttptest              :    179
+  Bot                           :     70
+  Web Attack ï¿½ Brute Force    :     45
+  Web Attack ï¿½ XSS            :     17
+  Web Attack ï¿½ Sql Injection  :      1

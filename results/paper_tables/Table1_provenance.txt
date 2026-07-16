@@ -1,0 +1,38 @@
+Table 1 — Provenance Audit
+============================================================
+
+Row 1: RL / PPO (SB3 1.8.0) / standard–CIC-IDS2018
+  Source: RL/standard–CIC-IDS2018: n_eval from E0 row count (scores.parquet); Threat% from y_true column; Base FPR/TPR = per-seed escalate-decision rates (10 seeds, mean±std) from base_action in E0 dump.
+
+Row 2: RL / PPO (SB3 1.8.0) / standard–UNSW-NB15
+  Source: RL/standard–UNSW-NB15: n_eval from E0 row count (scores.parquet); Threat% from y_true column; Base FPR/TPR = per-seed escalate-decision rates (10 seeds, mean±std) from base_action in E0 dump.
+
+Row 3: RL / PPO (SB3 1.8.0) / hardened–CIC-IDS2018
+  Source: RL/hardened–CIC-IDS2018: n_eval from E0 row count (scores.parquet); Threat% from y_true column; Base FPR/TPR = per-seed escalate-decision rates (10 seeds, mean±std) from base_action in E0 dump.
+
+Row 4: RL / PPO (SB3 1.8.0) / hardened–UNSW-NB15
+  Source: RL/hardened–UNSW-NB15: n_eval from E0 row count (scores.parquet); Threat% from y_true column; Base FPR/TPR = per-seed escalate-decision rates (10 seeds, mean±std) from base_action in E0 dump.
+
+Row 5: Real-data / XGBoost / CIC-IDS2017 (in-dist)
+  Source: Real-data/XGBoost/CIC-IDS2017 (in-dist): All columns from classic_metrics.csv (model=xgboost, test_set=CIC-IDS2017-holdout). FPR/TPR at default 0.5 threshold.
+
+Row 6: Real-data / XGBoost / CIC-IDS2018 (cross)
+  Source: Real-data/XGBoost/CIC-IDS2018 (cross): All columns from classic_metrics.csv (model=xgboost, test_set=CIC-IDS2018-cross). FPR/TPR at default 0.5 threshold.
+
+Row 7: Real-data / Random Forest / CIC-IDS2017 (in-dist)
+  Source: Real-data/Random Forest/CIC-IDS2017 (in-dist): All columns from classic_metrics.csv (model=random_forest, test_set=CIC-IDS2017-holdout). FPR/TPR at default 0.5 threshold.
+
+Row 8: Real-data / Random Forest / CIC-IDS2018 (cross)
+  Source: Real-data/Random Forest/CIC-IDS2018 (cross): All columns from classic_metrics.csv (model=random_forest, test_set=CIC-IDS2018-cross). FPR/TPR at default 0.5 threshold.
+
+Row 9: Real-data / MLP / CIC-IDS2017 (in-dist)
+  Source: Real-data/MLP/CIC-IDS2017 (in-dist): All columns from classic_metrics.csv (model=mlp, test_set=CIC-IDS2017-holdout). FPR/TPR at default 0.5 threshold.
+
+Row 10: Real-data / MLP / CIC-IDS2018 (cross)
+  Source: Real-data/MLP/CIC-IDS2018 (cross): All columns from classic_metrics.csv (model=mlp, test_set=CIC-IDS2018-cross). FPR/TPR at default 0.5 threshold.
+
+Row 11: Real-data / Logistic Regression / CIC-IDS2017 (in-dist)
+  Source: Real-data/Logistic Regression/CIC-IDS2017 (in-dist): All columns from classic_metrics.csv (model=logistic_regression, test_set=CIC-IDS2017-holdout). FPR/TPR at default 0.5 threshold.
+
+Row 12: Real-data / Logistic Regression / CIC-IDS2018 (cross)
+  Source: Real-data/Logistic Regression/CIC-IDS2018 (cross): All columns from classic_metrics.csv (model=logistic_regression, test_set=CIC-IDS2018-cross). FPR/TPR at default 0.5 threshold.

@@ -1,0 +1,19 @@
+Evidence line,Context,n_cal,α,Method,cond_overshoot,θ std
+Real-data,LR / CIC-2017 (in-dist),25,0.01,conformal,—,—
+Real-data,LR / CIC-2017 (in-dist),25,0.01,validation_tuned,0.854,0.1148
+Real-data,LR / CIC-2017 (in-dist),25,0.01,platt,0.733,0.1250
+Real-data,LR / CIC-2017 (in-dist),25,0.05,conformal,0.210,0.1279
+Real-data,LR / CIC-2017 (in-dist),25,0.05,validation_tuned,0.680,0.0992
+Real-data,LR / CIC-2017 (in-dist),25,0.05,platt,0.558,0.1117
+Real-data,LR / CIC-2017 (in-dist),100,0.01,conformal,0.256,0.0415
+Real-data,LR / CIC-2017 (in-dist),100,0.01,validation_tuned,0.682,0.0705
+Real-data,LR / CIC-2017 (in-dist),100,0.01,platt,0.660,0.0710
+Real-data,LR / CIC-2017 (in-dist),100,0.05,conformal,0.240,0.0931
+Real-data,LR / CIC-2017 (in-dist),100,0.05,validation_tuned,0.438,0.0791
+Real-data,LR / CIC-2017 (in-dist),100,0.05,platt,0.408,0.0830
+RL,PPO / hardened–CIC,25,0.05,conformal,0.514,0.0652
+RL,PPO / hardened–CIC,25,0.05,validation_tuned,0.876,0.0497
+RL,PPO / hardened–CIC,25,0.05,platt,0.864,0.0556
+RL,PPO / hardened–CIC,25,0.1,conformal,0.870,0.0554
+RL,PPO / hardened–CIC,25,0.1,validation_tuned,0.977,0.0340
+RL,PPO / hardened–CIC,25,0.1,platt,0.987,0.0374

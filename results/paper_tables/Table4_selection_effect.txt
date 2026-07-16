@@ -1,0 +1,8 @@
+Scoring model       | Context               | n benign-esc | OVL(all-B, T) | OVL(BE, T) | BE mean | Threat mean
+--------------------+-----------------------+--------------+---------------+------------+---------+------------
+PPO (RL)            | hardened–CIC-IDS2018  | 90           | 0.124         | 0.315      | 0.655   | 0.880      
+PPO (RL)            | hardened–UNSW-NB15    | 54           | 0.141         | 0.343      | 0.669   | 0.858      
+Logistic Regression | CIC-IDS2017 (in-dist) | 1132         | 0.119         | 0.273      | 0.600   | 0.758      
+MLP                 | CIC-IDS2017 (in-dist) | 252          | 0.045         | 0.198      | 0.753   | 0.900      
+Random Forest       | CIC-IDS2017 (in-dist) | 22           | 0.003         | 0.139      | 0.745   | 0.990      
+XGBoost             | CIC-IDS2017 (in-dist) | 13           | 0.001         | 0.171      | 0.834   | 0.993      

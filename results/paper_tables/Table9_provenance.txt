@@ -1,0 +1,19 @@
+Table 9 — Provenance Audit
+============================================================
+
+Threat ratio source: results/E0_score_dump/scores.parquet
+  Hardened regime, both datasets combined.
+  4000 episodes: 1723 threat, 2277 benign.
+
+Zone allocation source: results/E11_deferral_band/deferral_band_table.csv
+  source='RL', subset='hardened', 10-permutation means.
+
+Band composition source: results/E11_deferral_band/band_composition.csv
+  band_threat_ratio_mean used for deferred threat/benign split.
+
+Arithmetic:
+  Auto-closed = round(pct_auto_cls × 1000)
+  Auto-escalated = round(pct_auto_esc × 1000)
+  Deferred = round(pct_band × 1000)
+  Threats auto-closed = round(β̂ × threats_per_1000)
+  Benign auto-escalated = round(α̂ × benign_per_1000)

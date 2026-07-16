@@ -1,0 +1,20 @@
+Table 4 — Provenance Audit
+============================================================
+
+Row 1: PPO (RL) / hardened–CIC-IDS2018
+  Source: PPO (RL) / hardened–CIC-IDS2018: All columns from results/E4_distribution/selection_effect.csv; regime=hardened, dataset=CIC-IDS2018.
+
+Row 2: PPO (RL) / hardened–UNSW-NB15
+  Source: PPO (RL) / hardened–UNSW-NB15: All columns from results/E4_distribution/selection_effect.csv; regime=hardened, dataset=UNSW-NB15.
+
+Row 3: Logistic Regression / CIC-IDS2017 (in-dist)
+  Source: Logistic Regression / CIC-IDS2017 (in-dist): OVL(BE,T), n_benign_esc, BE_mean from results/A2_real_scores/e4_selection_effect.csv; OVL(all-B,T), threat_mean from results/A2_real_scores/e4_overlap_stats.csv; model=logistic_regression, test_set=CIC-IDS2017-holdout, seen_filter=all.
+
+Row 4: MLP / CIC-IDS2017 (in-dist)
+  Source: MLP / CIC-IDS2017 (in-dist): OVL(BE,T), n_benign_esc, BE_mean from results/A2_real_scores/e4_selection_effect.csv; OVL(all-B,T), threat_mean from results/A2_real_scores/e4_overlap_stats.csv; model=mlp, test_set=CIC-IDS2017-holdout, seen_filter=all.
+
+Row 5: Random Forest / CIC-IDS2017 (in-dist)
+  Source: Random Forest / CIC-IDS2017 (in-dist): OVL(BE,T), n_benign_esc, BE_mean from results/A2_real_scores/e4_selection_effect.csv; OVL(all-B,T), threat_mean from results/A2_real_scores/e4_overlap_stats.csv; model=random_forest, test_set=CIC-IDS2017-holdout, seen_filter=all.
+
+Row 6: XGBoost / CIC-IDS2017 (in-dist)
+  Source: XGBoost / CIC-IDS2017 (in-dist): OVL(BE,T), n_benign_esc, BE_mean from results/A2_real_scores/e4_selection_effect.csv; OVL(all-B,T), threat_mean from results/A2_real_scores/e4_overlap_stats.csv; model=xgboost, test_set=CIC-IDS2017-holdout, seen_filter=all.

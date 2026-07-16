@@ -1,0 +1,239 @@
+# =============================================================================
+# Makale A — Fusion Design Space Configuration
+# "SOC Triage'ında LLM-RL Entegrasyonunun Tasarım Uzayı"
+#
+# 4 koşul × 2 dataset × 10 seed tüm parametreleri.
+# v1 referans değerleri yorum satırı olarak yanında.
+# =============================================================================
+
+version: "makaleA"
+description: "2x2 factorial design: {embedding} x {gate}, conformal gate, deferral"
+
+# --- Regime ---
+# "easy" = original behavior (backward-compatible)
+# "hard" = operationally-realistic hardening (stealthy threats, noisy benign, noise)
+regime: "easy"
+
+# --- Hardened Environment (used when regime: "hard") ---
+hardened:
+  # DECISION: 15% of threats get stealthy low-confidence signals.
+  # Rationale: Real APTs use evasion (MITRE T1036, T1027); ~10-20% of threats
+  # evade initial IDS detection with low-confidence alerts.
+  rho_mimicry: 0.15
+
+  # DECISION: 20% of benign alerts get high-confidence false signals.
+  # Rationale: SIEM false alarm rates at high severity are 15-25% in practice
+  # (Gartner SOC benchmarks, misconfigured rules, scanner traffic).
+  rho_noisy_benign: 0.20
+
+  # DECISION: Gaussian σ=0.10 on base R^256 state features.
+  # Rationale: Base state std is ~0.3-0.5; σ=0.10 reduces linear separability
+  # without destroying the signal entirely.
+  feature_noise_sigma: 0.10
+
+  # DECISION: 5% label noise (annotation error simulation).
+  # Rationale: Real-world SOC annotation has ~3-8% error rate.
+  borderline_fraction: 0.05
+
+  # Deferral operating point for Fig C / Table A3
+  # DECISION: Fixed theta pair instead of sweeping all combinations.
+  # theta_hi=0.80 is a reasonable escalation threshold;
+  # theta_lo=0.30 captures high-confidence benign closures.
+  theta_hi_default: 0.80
+  theta_lo_default: 0.30
+
+# --- Conditions ---
+# C1: None       — No embedding, No gate  → v1 checkpoint, no gate
+# C2: Late (v1)  — No embedding, Gate     → v1 checkpoint + v1 confidence gate
+# C3: Early      — Embedding, No gate     → NEW training with fusion env
+# C4: Hybrid     — Embedding, Gate        → C3 checkpoint + conformal gate
+
+conditions:
+  C1:
+    name: "None (RL only)"
+    embedding: false
+    gate: false
+    requires_training: false
+    checkpoint_source: "v1_submitted"
+  C2:
+    name: "Late (v1 gate)"
+    embedding: false
+    gate: true
+    requires_training: false
+    checkpoint_source: "v1_submitted"
+  C3:
+    name: "Early (embedding)"
+    embedding: true
+    gate: false
+    requires_training: true
+    checkpoint_source: "v2_fusion"
+  C4:
+    name: "Hybrid (embedding + gate)"
+    embedding: true
+    gate: true
+    requires_training: false   # reuses C3 checkpoint + inference-time gate
+    checkpoint_source: "v2_fusion"
+
+# --- PPO Hyperparameters (IDENTICAL to v1) ---
+ppo:
+  policy: "MlpPolicy"
+  net_arch: [256, 256]          # v1: [256, 256]
+  learning_rate: 3.0e-4         # v1: 3.0e-4
+  n_steps: 2048                 # v1: 2048
+  batch_size: 64                # v1: 64
+  n_epochs: 10                  # v1: 10
+  gamma: 0.99                   # v1: 0.99
+  gae_lambda: 0.95              # v1: 0.95
+  clip_range: 0.2               # v1: 0.2
+  ent_coef: 0.01                # v1: 0.01
+  total_timesteps: 1_000_000    # v1: 1_000_000
+
+# --- Fusion Features Extractor (C3/C4 only) ---
+fusion_extractor:
+  observation_dim: 4352         # base 256 + raw LLM 4096
+  base_dim: 256                 # passthrough
+  raw_llm_dim: 4096             # Mistral hidden state
+  projection_out: 128           # Linear(4096→128)
+  features_dim: 384             # base 256 + proj 128 = 384
+  freeze_projection: false      # ablation flag: --freeze-projection
+  # Architecture: Linear(4096→128) + LayerNorm(128) + Tanh
+
+# --- State Encoder (v1 base) ---
+state:
+  state_dim: 256                # v1: 256
+  components:
+    llm_context: 128            # [0:128]   — v1: LLM context embedding
+    ioc_features: 32            # [128:160] — v1: IoC features
+    progress: 32                # [160:192] — v1: Progress indicators
+    mitre_coverage: 24          # [192:216] — v1: MITRE coverage
+    confidence: 24              # [216:240] — v1: Confidence metrics
+    temporal: 16                # [240:256] — v1: Temporal features
+
+# --- LLM Embedder (Makale A: last-token pooling) ---
+llm_embedder:
+  model_name: "mistralai/Mistral-7B-Instruct-v0.2"
+  lora_adapter_path: null       # set if QLoRA adapter available
+  mistral_hidden_dim: 4096
+  output_dim: 4096              # RAW output (no projection here!)
+  max_seq_length: 512
+  pooling: "last_token"         # v1 used mean; Makale A uses last-token (causal decoder)
+  freeze_llm: true
+  quantize_4bit: false            # RTX 5090 32GB: fp16 yeterli, BnB CUDA uyumsuzluğunu atlar
+
+# --- Embedding Cache ---
+embedding_cache:
+  enabled: true
+  cache_dir: "cache/embeddings"
+  key_type: "content_hash"      # sha256(context_text || evidence_text)
+  # v1 used (alert_id, step, actions_hash) → Makale A uses content hash for correctness
+  shard_count: 16               # pickle shard files for concurrent read safety
+  max_memory_entries: 100_000
+
+# --- Environment ---
+environment:
+  max_steps_per_episode: 20     # v1: 20
+  threat_probability: 0.6       # v1: 0.6
+  deceptive_benign_rate: 0.40   # v1: 0.40
+
+# --- Reward Function ---
+# NOTE: Two keys (false_positive, correct_close) were removed because
+# reward.py hardcodes the actual training values and ignores the config:
+#   false_positive → reward.py:180 uses -2.5 (config had -1.5, never read)
+#   correct_close  → reward.py:183 uses correct_close_bonus=1.5 (config had 0.5)
+reward:
+  correct_detection: 1.0
+  missed_threat: -2.0
+  useful_enrichment: 0.3
+  mitre_bonus: 0.3
+  step_penalty: -0.05
+  curiosity_bonus_coeff: 0.1
+  hallucination_penalty: -0.5
+  decision_bonus: 0.3
+  timeout_penalty: -2.5
+  correct_close_bonus: 1.5
+
+# --- Seeds (IDENTICAL to v1 — DO NOT CHANGE) ---
+seeds: [42, 123, 256, 789, 1024, 2048, 3333, 4096, 5555, 7777]
+# v1 seeds: [42, 123, 456, 789, 1011, 1213, 1415, 1617, 1819, 2021]
+# NOTE: Makale A uses different seeds per spec. v1 seeds kept as comment for reference.
+
+# --- Datasets ---
+datasets:
+  train: "CIC-IDS2017"
+  eval:
+    - "CIC-IDS2018"
+    - "UNSW-NB15"
+
+# --- Evaluation ---
+evaluation:
+  episodes_per_seed: 200        # v1: 200
+  conditions: ["C1", "C2", "C3", "C4"]
+
+# --- Conformal Gate ---
+conformal_gate:
+  alpha_sweep: [0.01, 0.05, 0.10, 0.15, 0.20]
+  calibration_seeds: 5          # first 5 seeds for calibration
+  test_seeds: 5                 # last 5 seeds for test
+  permutation_repeats: 10       # 10-fold seed permutation
+  finite_sample_correction: true  # (n+1) multiplier
+  v1_fixed_threshold: 0.65     # v1 hand-picked θ for comparison
+
+# --- Deferral ---
+deferral:
+  theta_hi_range: [0.70, 0.75, 0.80, 0.85, 0.90]
+  theta_lo_range: [0.20, 0.25, 0.30, 0.35, 0.40]
+  budget_sweep_pct: [0.01, 0.02, 0.05, 0.10, 0.20]
+  analyst_accuracy: [1.0, 0.95, 0.9]
+
+# --- SHAP ---
+shap:
+  explainer: "partition_permutation"  # Partition/Permutation, NOT KernelExplainer
+  feature_groups:
+    - name: "Alert Metadata"
+      range: [0, 127]                # [0:128) in v1 base state
+    - name: "Enrichment"
+      range: [128, 159]              # [128:160) in v1 base state
+    - name: "CTI Features"
+      range: [160, 191]              # [160:192) in v1 base state
+    - name: "Investigation History"
+      range: [192, 215]              # [192:216) in v1 base state
+    - name: "Confidence"
+      range: [216, 255]              # [216:256) in v1 base state
+    - name: "LLM Embedding"
+      range: [256, 4351]             # [256:4352) = raw R^4096
+
+# --- Paths ---
+paths:
+  project_root: "."
+  v1_checkpoint: "checkpoints/ppo_threatmind_best.zip"
+  v1_checkpoint_dir: "checkpoints/"  # DECISION: no v1_submitted/ dir exists; using root
+  v2_fusion_checkpoint_dir: "checkpoints/v2_fusion"
+  makaleA_checkpoint_dir: "checkpoints/v2_fusion"  # C3 shares v2_fusion dir
+  results_dir: "results/makaleA"
+  cache_dir: "cache/embeddings"
+  log_dir: "results/makaleA/logs"
+  # Hard regime paths (separate namespace, easy outputs preserved)
+  hard_base_checkpoint_dir: "checkpoints/makaleA_hard"
+  hard_fusion_checkpoint_dir: "checkpoints/makaleA_hard"
+  hard_results_dir: "results/makaleA/hard"
+  hard_log_dir: "results/makaleA/hard/logs"
+
+# --- Figures ---
+figures:
+  dpi: 300
+  format: ["png", "pdf"]
+  colorblind_safe: true
+  elsevier_single_col_width: 3.5   # inches
+  elsevier_double_col_width: 7.0   # inches
+
+# --- Statistics ---
+statistics:
+  wilcoxon: true
+  mcnemar: true
+  bootstrap_ci: true
+  bootstrap_n_resamples: 10_000
+  bootstrap_ci_level: 0.95
+  holm_bonferroni: true
+  n_conditions: 4
+  n_pairwise: 6         # C(4,2)
+  n_datasets: 2
